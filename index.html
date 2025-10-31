@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT Professional Development College — Course Enrollment</title>
+
+  <!-- Local variable fonts -->
+  <style>
+    /* CSS Reset (minimal, offline) */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    img{max-width:100%;display:block;height:auto}
+    button,input,select,textarea{font:inherit}
+
+    /* Local font faces */
+    @font-face{
+      font-family:"InterVar";
+      src:url("../fonts/InterVariable.ttf") format("truetype");
+      font-weight:100 900;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:"InterVar";
+      src:url("../fonts/InterVariable-Italic.ttf") format("truetype");
+      font-weight:100 900;
+      font-style:italic;
+      font-display:swap;
+    }
+
+    /* Clean, organized CSS (element-only selectors; no classes/ids) */
+    :root{
+      --ink:#111; --muted:#555; --brand:#0a5; --surface:#fff; --border:#ddd;
+    }
+    body{
+      font-family:"InterVar", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.5; color:var(--ink); background:var(--surface);
+    }
+    header,main,footer{padding:1.25rem}
+    main{max-width:820px; margin:0 auto}
+    h1{font-weight:650; font-size:1.75rem; margin:0 0 .5rem}
+    p{margin:0 0 1rem; color:var(--muted)}
+
+    form{background:#fafafa; border:1px solid var(--border); border-radius:.75rem; padding:1.25rem}
+    fieldset{border:1px solid var(--border); border-radius:.5rem; padding:1rem; margin:0 0 1rem}
+    legend{font-weight:650}
+    label{display:grid; gap:.35rem; margin:0 0 .75rem}
+    label>span{font-weight:600}
+    input[type="text"],input[type="email"],input[type="tel"],input[type="date"],select,textarea{
+      width:100%; padding:.65rem .75rem; border:1px solid var(--border); border-radius:.5rem; background:#fff
+    }
+    fieldset>section>label[aria-role="radio"]{
+      display:inline-grid; grid-auto-flow:column; align-items:center; gap:.4rem; margin-right:1rem; font-weight:400
+    }
+    input[type="radio"]{transform:translateY(.05rem)}
+    button[type="submit"]{
+      appearance:none; border:none; padding:.75rem 1rem; border-radius:.6rem;
+      background:var(--brand); color:#fff; font-weight:700; cursor:pointer
+    }
+    button[type="reset"]{
+      appearance:none; border:1px solid var(--border); padding:.75rem 1rem; border-radius:.6rem;
+      background:#fff; color:var(--ink); font-weight:600; margin-left:.5rem; cursor:pointer
+    }
+    input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #9ae6c3; outline-offset:2px}
+    input:required:invalid,select:required:invalid{border-color:#d33}
+    input:required:valid,select:required:valid{border-color:#7cc}
+
+    figure{margin:0 0 1.25rem}
+    figure figcaption{font-size:.875rem; color:var(--muted); margin-top:.5rem; font-style:italic}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>IT Professional Development College — Course Enrollment</h1>
+    <p>Complete the form to enroll in one (1) program. Fields marked required must be filled in.</p>
+  </header>
+
+  <main>
+    <figure>
+      <img src="../images/pexels-photo-7683887.jpeg" alt="Students walking on a campus sidewalk near buildings" />
+      <figcaption>Image: RDNE Stock project, Pexels. Used under the Pexels License. Attribution also listed in CREDITS.txt.</figcaption>
+    </figure>
+
+    <form action="/process-enrollment" method="post" novalidate>
+      <fieldset>
+        <legend>Contact Information</legend>
+        <section>
+          <label>
+            <span>First Name</span>
+            <input type="text" name="firstName" autocomplete="given-name" required />
+          </label>
+          <label>
+            <span>Last Name</span>
+            <input type="text" name="lastName" autocomplete="family-name" required />
+          </label>
+          <label>
+            <span>Contact Email</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            <span>Date of Birth</span>
+            <input type="date" name="dob" required />
+          </label>
+        </section>
+      </fieldset>
+
+      <fieldset>
+        <legend>Address</legend>
+        <section>
+          <label>
+            <span>Street Address</span>
+            <input type="text" name="street" autocomplete="address-line1" required />
+          </label>
+          <label>
+            <span>City</span>
+            <input type="text" name="city" autocomplete="address-level2" required />
+          </label>
+          <label>
+            <span>Province</span>
+            <select name="province" required>
+              <option value="" selected disabled>Choose a province</option>
+              <option>AB</option><option>BC</option><option>MB</option><option>NB</option>
+              <option>NL</option><option>NS</option><option>NT</option><option>NU</option>
+              <option>ON</option><option>PE</option><option>QC</option><option>SK</option>
+              <option>YT</option>
+            </select>
+          </label>
+          <label>
+            <span>Postal Code (Canada)</span>
+            <input type="text" name="postal" placeholder="A1A 1A1" pattern="[A-Za-z]\d[A-Za-z][\s-]?\d[A-Za-z]\d" title="Use Canadian format: A1A 1A1" required />
+          </label>
+          <label>
+            <span>Phone Number</span>
+            <input type="tel" name="phone" placeholder="(555) 555-5555" pattern="\([2-9][0-9]{2}\)\s[0-9]{3}-[0-9]{4}" title="Format: (555) 555-5555" required />
+          </label>
+        </section>
+      </fieldset>
+
+      <fieldset>
+        <legend>Schedule</legend>
+        <section aria-label="Choose one schedule">
+          <label aria-role="radio">
+            <input type="radio" name="schedule" value="evening" required />
+            <span>Evening</span>
+          </label>
+          <label aria-role="radio">
+            <input type="radio" name="schedule" value="weekend" />
+            <span>Weekend</span>
+          </label>
+        </section>
+      </fieldset>
+
+      <fieldset>
+        <legend>Course Selection</legend>
+        <section>
+          <label>
+            <span><!-- spacer --></span>
+            <select name="course" required>
+              <option value="" selected disabled>Select one course</option>
+              <option>Advanced Python - ITCC 353</option>
+              <option>Java Advanced - ITCC 118</option>
+              <option>Fundamentals of Cloud Computing - ITCC 630</option>
+              <option>Introduction to Project JavaScript - ITCC 138</option>
+              <option>Programming in C - ITCC 229</option>
+              <option>Web Design for Mobile Applications - ITCC 182</option>
+            </select>
+          </label>
+        </section>
+      </fieldset>
+
+      <fieldset>
+        <legend><em>Submit</em></legend>
+        <section>
+          <button type="submit">Submit Enrollment</button>
+          <button type="reset">Clear All</button>
+        </section>
+      </fieldset>
+
+      <p><small>This is a front‑end exercise. It includes <em>action</em> and <em>method</em> but does not process submissions.</small></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; <script>document.write(new Date().getFullYear());</script> IT Professional Development College</p>
+  </footer>
+</body>
+</html>
